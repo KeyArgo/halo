@@ -35,7 +35,7 @@ partner_tracks:
 title: "Grounded Colorado Legal Quote-and-Cite / Refusal SFT for Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Team lead: @KeyArgo. LoRA SFT post-training of thinkingmachines/Inkling-2-Mini on case-disjoint Colorado court passages so the model answers only with verbatim quoted spans and [n] citations when supported, and refuses cleanly when the provided passages do not answer the question. Raises pair-balanced groundedness on 306 held-out rows (36 unseen cases) from 57.8% (base) to 85.3% (71.2% answer hit, 99.3% refusal hit) with 0 contamination across case IDs, headers, questions, and passages."
+description: "Team lead: @KeyArgo. Single-stage LoRA SFT post-training of thinkingmachines/Inkling-2-Mini on case-disjoint Colorado court passages augmented with counterfactual same-case ablations and shuffled hard positives (4,219 rows), so every legal claim quotes verbatim with [n] citations and unsupported questions refuse cleanly. Raises pair-balanced groundedness on 306 held-out rows (36 unseen cases) from 57.8% (base) to 86.06% +/- 0.50% across 3 independent seeds (72.98% answer hit, 99.13% refusal hit, 0.0% invented authorities), beating prompt-only (61.4%) by +24.7 pp and a compute-matched control (83.3%) by +2.7 pp with 0 contamination."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -72,14 +72,16 @@ result:
   metric: "pair-balanced grounded answer and refusal accuracy"
   unit: "percent"
   baseline: 57.8
-  value: 85.3
+  value: 86.06
   repeats: 3
   seed: 42
-  conditions: "306 held-out rows (36 disjoint Colorado cases, 153 answer / 153 refusal), greedy decoding, max_new_tokens=600, base revision fcd43a42; 3-seed confirmation pending before final_review=true"
+  conditions: "306 held-out rows (36 disjoint Colorado cases, 153 answer / 153 refusal), greedy decoding, max_new_tokens=600, base revision fcd43a42; 3 independent training seeds (42: 85.62%, 7: 85.95%, 123: 86.60%; mean 86.06% +/- 0.50% SD)"
   points:
-    - {label: "held-out 306 pair-balanced", baseline: 57.8, value: 85.3}
-    - {label: "held-out 306 answer hit", baseline: 28.1, value: 71.2}
-    - {label: "held-out 306 refusal hit", baseline: 87.6, value: 99.3}
+    - {label: "held-out 306 pair-balanced (3-seed mean)", baseline: 57.8, value: 86.06}
+    - {label: "held-out 306 answer hit (3-seed mean)", baseline: 28.1, value: 72.98}
+    - {label: "held-out 306 refusal hit (3-seed mean)", baseline: 87.6, value: 99.13}
+    - {label: "OOD Federal + 5-State (30 items)", baseline: 53.3, value: 80.0}
+    - {label: "general-chat regression (30 auto)", baseline: 83.3, value: 90.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

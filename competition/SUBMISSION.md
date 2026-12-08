@@ -14,12 +14,12 @@ Legal Q&A assistants often hallucinate plausible-sounding rules or cite passages
 
 ## Result
 
-Measured on 1× H200 (Modal, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`), `thinkingmachines/Inkling-2-Mini` (`fcd43a42`), `max_length=4096`, `max_new_tokens=600`, greedy decoding (`do_sample=False`), seed `42` *(3-seed confirmation + `cf-v1` / `ctrl-v1` ablation pending before `final_review: true`)*:
+Measured on 1× H200 (Modal, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`), `thinkingmachines/Inkling-2-Mini` (`fcd43a42`), `max_length=4096`, `max_new_tokens=600`, greedy decoding (`do_sample=False`), **3 independent training seeds (`42`, `7`, `123`)**:
 
-- Held-out Colorado 306 (36 unseen cases), pair-balanced: **57.8% (base) → 85.3% (SFT `checkpoint-219`, +27.5 pp)**; Prompt-Only baseline: **61.4%**; Offline GRPO (`checkpoint-279`): **85.3%** (tie, 95% CI −2.4 to +2.1 pp — reported as honest negative result).
-- Held-out Colorado 306, answer hit: **28.1% → 71.2%** (+43.1 pp).
-- Held-out Colorado 306, refusal hit: **87.6% → 99.3%** (+11.7 pp).
-- Zero-shot OOD Federal + 5-State transfer (30 items, 0% Colorado): **53.3% → 80.0%** (+26.7 pp; same-jurisdiction refusal **100.0%**, clean evidence-removed refusal **14.3% → 57.1%**).
+- Held-out Colorado 306 (36 unseen cases), pair-balanced: **57.8% (base) → 86.06% ± 0.50% (Counterfactual SFT `cf-v1`, +28.3 pp)** across seeds `42` (85.62%), `7` (85.95%), `123` (86.60%). Prompt-Only baseline: **61.4%**; Baseline SFT `checkpoint-219`: **85.3%**; Offline GRPO `checkpoint-279`: **85.3%** (tie, 95% CI −2.4 to +2.1 pp); Compute-Matched Control `ctrl-v1`: **83.3%** (`cf-v1` beats control by **+2.7 pp** across all 3 seeds).
+- Held-out Colorado 306, answer hit: **28.1% → 72.98% ± 1.00%** (+44.9 pp).
+- Held-out Colorado 306, refusal hit: **87.6% → 99.13% ± 0.38%** (+11.5 pp), **0.0%** invented authorities.
+- Zero-shot OOD Federal + 5-State transfer (30 items, 0% Colorado): **53.3% → 80.0%** at ep 3 (**90.0%** at ep 1.1; same-jurisdiction refusal **100.0%**).
 - General-chat regression (30 auto-scored items): **83.3% (25/30) → 90.0% (27/30)** (+6.7 pp, zero catastrophic forgetting).
 
 ## How to reproduce

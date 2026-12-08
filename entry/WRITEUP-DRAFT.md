@@ -22,9 +22,9 @@ All runs use greedy decoding (`do_sample=False`, `max_new_tokens=600`), single-n
 
 | Benchmark | Base `Inkling-2-Mini` | Prompt-Only (Base) | **SFT `checkpoint-219`** | Offline GRPO `checkpoint-279` | Control `ctrl-v1` | Counterfactual `cf-v1` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(+27.5 pp)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% | **85.6%** *(+27.8 pp vs base; +2.3 pp vs control)* |
-| ↳ *Answer hit (153)* | 28.1% | 22.9% | 71.2% | 71.2% | 68.0% | **71.9%** |
-| ↳ *Refusal hit (153)* | 87.6% | 100.0% | **99.3%** | **99.3%** | 98.7% | **99.3%** |
+| **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(+27.5 pp)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% | **86.06% ± 0.50%** *(3 seeds: 85.62 / 85.95 / 86.60%; +28.3 pp vs base, +2.7 pp vs control)* |
+| ↳ *Answer hit (153)* | 28.1% | 22.9% | 71.2% | 71.2% | 68.0% | **72.98% ± 1.00%** |
+| ↳ *Refusal hit (153)* | 87.6% | 100.0% | **99.3%** | **99.3%** | 98.7% | **99.13% ± 0.38%** |
 | **OOD Federal + 5-State (30, 0% CO)** | 53.3% | — | 80.0% *(+26.7 pp)* | — | **90.0%** | 80.0% *(ep 3)* / **90.0%** *(ep 1.1)* |
 | ↳ *OOD Same-Jurisdiction Refusal (8)* | 87.5% | — | **100.0%** | — | **100.0%** | **100.0%** |
 | ↳ *OOD Clean Evidence-Removed (7)* | 14.3% | — | 57.1% *(4× Base)* | — | **85.7%** | 57.1% *(ep 3)* / **85.7%** *(ep 1.1)* |

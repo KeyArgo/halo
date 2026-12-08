@@ -22,7 +22,7 @@ Answer legal research questions strictly from user-supplied court or statutory p
 
 | Benchmark | Base `Inkling-2-Mini` | Prompt-Only (Base) | SFT `checkpoint-219` | Offline GRPO `checkpoint-279` | Control `ctrl-v1` | Counterfactual `cf-v1` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(71.2% ans / 99.3% ref)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% *(68.0% ans / 98.7% ref)* | **85.6%** *(71.9% ans / 99.3% ref; +2.3 pp vs control)* |
+| **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(71.2% ans / 99.3% ref)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% *(68.0% ans / 98.7% ref)* | **86.06% ± 0.50%** *(3 seeds: 85.62 / 85.95 / 86.60%; +2.7 pp vs control)* |
 | **OOD Federal + 5-State (30, 0% CO)** | 53.3% | — | 80.0% *(80.0% ans / 80.0% ref)* | — | **90.0%** *(86.7% ans / 93.3% ref)* | 80.0% *(ep 3)* / **90.0%** *(ep 1.1 ckpt-95)* |
 | ↳ *OOD Same-Jurisdiction Refusal (8)* | 87.5% | — | **100.0%** | — | **100.0%** | **100.0%** |
 | ↳ *OOD Clean Evidence-Removed (7)* | 14.3% | — | 57.1% | — | **85.7%** | 57.1% *(ep 3)* / **85.7%** *(ep 1.1)* |
