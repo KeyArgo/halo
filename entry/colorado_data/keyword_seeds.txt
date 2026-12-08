@@ -1,0 +1,61 @@
+# Short phrases for --mode keyword (lexical search over Colorado caselaw).
+security deposit
+forcible entry and detainer
+eviction notice
+warranty of habitability
+retaliatory eviction
+lease termination
+holdover tenant
+landlord negligence
+child custody
+parenting time
+child support
+spousal maintenance
+dissolution of marriage
+division of marital property
+protection order
+unpaid wages
+wrongful discharge
+workers compensation
+noncompete agreement
+employment discrimination
+debt collection
+consumer protection act
+deceptive trade practice
+garnishment
+repossession
+small claims
+breach of contract
+statute of limitations
+promissory estoppel
+unjust enrichment
+negligence per se
+premises liability
+comparative negligence
+medical malpractice
+governmental immunity
+open records act
+open meetings law
+search and seizure
+miranda warnings
+speedy trial
+ineffective assistance of counsel
+plea agreement
+sentencing
+probation revocation
+driving under the influence
+self-defense
+undue influence
+testamentary capacity
+personal representative
+intestate succession
+adverse possession
+quiet title
+easement
+homeowners association
+mechanics lien
+foreclosure
+zoning variance
+insurance bad faith
+defamation
+attorney fees

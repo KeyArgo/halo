@@ -1,0 +1,49 @@
+# Inkling-2-Mini LoRA SFT on Colorado quote-and-cite / refuse rows (entry/colorado_data).
+# Variant: 4 epochs at lr 2e-4. One epoch (14 steps) under-trained: answers kept the base model's paraphrasing.
+# Derived from examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml; changed: dataset, max_length, warmup,
+# eval_steps, output_dir. Draft: not yet run.
+# Launch (one H200):
+#   CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py entry/recipes/inkling2-mini-co-quote-cite.yaml --seed=<seed> --report_to=none
+# agent-docs/models/inkling2.md#inkling-2-mini
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"  # the release's tokenizer names no pad (nor eos) token, and packed rows still pad the tail
+moe_balancing: none  # the experts are frozen, so there is no routing to balance
+
+# --- LoRA (the default r=16, alpha 32, on the text tower's attention, the vision tower's also names q/k/v_proj) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- KeyArgo/colorado-quote-cite-sft@train  # placeholder: our dataset on HF (not yet published)
+conversation_field: messages
+assistant_message_template: "<|message_model|>"  # the release's chat template opens each assistant turn with it
+test_size: 0.01
+dataset_num_proc: 16
+
+# --- Sequence (packed rows, each document kept apart by inkling2_relative_flex and the convolution patches) ---
+packing: true
+max_length: 4096  # our rows are ~1.5k tokens
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5  # ~56 optimizer steps in total
+num_train_epochs: 4.0
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-mini-co-quote-cite
+save_total_limit: 4
+save_strategy: steps
+save_steps: 14  # one checkpoint per epoch, to see where it peaks
+eval_strategy: steps
+eval_steps: 10
+logging_steps: 1

@@ -1,0 +1,56 @@
+# Inkling-2-Small LoRA SFT on Colorado quote-and-cite / refuse rows (entry/colorado_data).
+# Small is the full release: no bf16 checkpoint ships, so its experts train only as frozen banks. NVFP4 covers
+# layers 0-39 and MXFP8 layers 40-47; each EP rank keeps its packed slice in the shipped precision and the text
+# tower's attention trains as LoRA r16 over it.
+# Hardware: 2 x B300 (EP2, one dispatch group), the shape the release's memory numbers use.
+# Untested: written from agent-docs/models/inkling2.md, not yet run.
+# Launch (2 B300 GPUs):
+#   torchrun --standalone --nproc_per_node=2 scripts/training/sft.py entry/recipes/inkling2-small-grounded.yaml --seed=<seed> --report_to=none
+# agent-docs/models/inkling2.md#frozen-quantized-experts
+
+# --- Model ---
+model_name_or_path: thinkingmachines/Inkling-2-Small
+pad_token: "<|endoftext|>"  # the release's tokenizer names no pad (nor eos) token, and packed rows still pad the tail
+moe_balancing: none  # the experts are frozen, so there is no routing to balance
+
+# --- Parallelism (the release trains only over frozen experts, at EP >= 2) ---
+expert_parallel_size: 2
+frozen_quantized_experts: true
+
+# --- LoRA (r16, alpha 32, on the text tower's attention; the vision tower's also names q/k/v_proj) ---
+use_peft: true
+lora_r: 16
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- KeyArgo/colorado-quote-cite-sft@train  # placeholder: our dataset on HF (not yet published)
+conversation_field: messages
+assistant_message_template: "<|message_model|>"  # the release's chat template opens each assistant turn with it
+test_size: 0.01
+dataset_num_proc: 16
+
+# --- Sequence (packed rows, each document kept apart by inkling2_relative_flex and the convolution patches) ---
+packing: true
+max_length: 4096  # our rows are ~1.5k tokens
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 2.0
+
+# --- Checkpointing & eval ---
+output_dir: checkpoints/inkling2-small-grounded
+save_total_limit: 2
+save_strategy: epoch  # one checkpoint per epoch
+eval_strategy: steps
+eval_steps: 25
+logging_steps: 1
+report_to: none

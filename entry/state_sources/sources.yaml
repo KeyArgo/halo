@@ -1,0 +1,102 @@
+# Seed URLs for the public legal-source scraper.
+#
+# Every entry is marked `verify: true` on purpose: a human must open the URL,
+# confirm it is the official state legislature / judicial branch page for the
+# named topic, and replace any moved or dead link before a real run.
+#
+# Replace `set-contact@example.com` with a real contact address before fetching
+# a live site. The scraper sends that address in its User-Agent.
+
+contact: "set-contact@example.com"
+user_agent: "halo-state-sources/0.1 (+mailto:set-contact@example.com)"
+delay_seconds: 1.0
+cache_dir: ".cache/state_sources"
+
+states:
+  CO:
+    - name: "Colorado Revised Statutes (Title 38 property, landlord and tenant articles)"
+      category: "landlord-tenant-statutes"
+      url: "https://leg.colorado.gov/agencies/office-legislative-legal-services/colorado-revised-statutes"
+      verify: true
+    - name: "Colorado Rules of Civil Procedure"
+      category: "rules-of-civil-procedure"
+      url: "https://www.courts.state.co.us/Courts/Supreme_Court/Rules/index.cfm"
+      verify: true
+    - name: "Colorado Judicial Branch self-help (eviction and housing)"
+      category: "self-help-eviction"
+      url: "https://www.courts.state.co.us/Self_Help/"
+      verify: true
+    - name: "Colorado small claims cases"
+      category: "self-help-small-claims"
+      url: "https://www.courts.state.co.us/Courts/County/Cases/Small_Claims.cfm"
+      verify: true
+    - name: "Colorado Judicial Branch court forms (fee waiver forms)"
+      category: "self-help-fee-waiver"
+      url: "https://www.courts.state.co.us/Forms/Forms_List.cfm"
+      verify: true
+
+  CA:
+    - name: "California Civil Code table of contents (landlord and tenant provisions)"
+      category: "landlord-tenant-statutes"
+      url: "https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=CIV"
+      verify: true
+    - name: "California Rules of Court, Title 3 (civil rules)"
+      category: "rules-of-civil-procedure"
+      url: "https://www.courts.ca.gov/cms/rules/index.cfm?title=three"
+      verify: true
+    - name: "California Courts self-help: eviction"
+      category: "self-help-eviction"
+      url: "https://selfhelp.courts.ca.gov/eviction"
+      verify: true
+    - name: "California Courts self-help: small claims"
+      category: "self-help-small-claims"
+      url: "https://selfhelp.courts.ca.gov/small-claims"
+      verify: true
+    - name: "California Courts self-help: ask for a fee waiver"
+      category: "self-help-fee-waiver"
+      url: "https://selfhelp.courts.ca.gov/fee-waiver"
+      verify: true
+
+  TX:
+    - name: "Texas Property Code Chapter 92 (residential tenancies)"
+      category: "landlord-tenant-statutes"
+      url: "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm"
+      verify: true
+    - name: "Texas Rules of Civil Procedure"
+      category: "rules-of-civil-procedure"
+      url: "https://www.txcourts.gov/rules-forms/rules-standards/"
+      verify: true
+    - name: "Texas Judicial Branch self-help for self-represented litigants (eviction)"
+      category: "self-help-eviction"
+      url: "https://www.txcourts.gov/programs-services/self-help/self-represented-litigants"
+      verify: true
+    - name: "Texas Judicial Branch self-help for self-represented litigants (small claims)"
+      category: "self-help-small-claims"
+      url: "https://www.txcourts.gov/programs-services/self-help/self-represented-litigants"
+      verify: true
+    - name: "Texas Judicial Branch court forms (fee waiver and indigence forms)"
+      category: "self-help-fee-waiver"
+      url: "https://www.txcourts.gov/rules-forms/forms/"
+      verify: true
+
+  LA:
+    - name: "Louisiana Civil Code table of contents (lease articles)"
+      category: "landlord-tenant-statutes"
+      url: "https://legis.la.gov/legis/Laws_Toc.aspx?folder=67&level=Parent"
+      verify: true
+    - name: "Louisiana Code of Civil Procedure table of contents"
+      category: "rules-of-civil-procedure"
+      url: "https://legis.la.gov/legis/Laws_Toc.aspx?folder=68&level=Parent"
+      verify: true
+    - name: "Louisiana Supreme Court self-help (eviction)"
+      category: "self-help-eviction"
+      url: "https://www.lasc.org/Self-Help"
+      verify: true
+    - name: "Louisiana Supreme Court self-help (small claims)"
+      category: "self-help-small-claims"
+      url: "https://www.lasc.org/Self-Help"
+      verify: true
+    - name: "Law Library of Louisiana guide to court fees and fee waivers"
+      category: "self-help-fee-waiver"
+      url: "https://lasc.libguides.com/guide-to-court/court-fees"
+      verify: true

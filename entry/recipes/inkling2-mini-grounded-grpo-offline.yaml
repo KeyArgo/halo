@@ -1,0 +1,65 @@
+# Inkling-2-Mini LoRA offline GRPO on the grounded quote-and-cite / refuse rows (entry/colorado_data).
+# Sample k answers per question from the merged SFT model, score each with entry/colorado_data/grpo_rows.py, then
+# train toward the better ones. One H200, EP1, LoRA r16 on the text tower's attention over the release's frozen
+# experts. Derived from entry/recipes/inkling2-mini-grounded-3ep.yaml (model, LoRA, lengths) and
+# examples/grpo/offline/gemma4/offline-grpo-gemma4-26b-a4b-gsm8k.yaml (GRPO keys).
+# dataset and model_name_or_path are placeholders: entry/modal/grpo_modal.py rewrites them at launch.
+# Launch (one H200):
+#   python scripts/training/grpo/offline.py entry/recipes/inkling2-mini-grounded-grpo-offline.yaml --seed=<seed> --report_to=none
+# agent-docs/training-methods/grpo/offline.md
+
+# --- Model ---
+model_name_or_path: /path/to/merged-sft-model  # placeholder: the merged SFT model dir, rewritten at launch
+pad_token: "<|endoftext|>"  # the release's tokenizer names no pad (nor eos) token; padded batch rows need one
+moe_balancing: none  # the experts are frozen, so there is no routing to balance
+
+# --- LoRA (the default r=16, alpha 32, on the text tower's attention, the vision tower's also names q/k/v_proj) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset (prompt / completions / rewards rows from entry/colorado_data/grpo_rows.py) ---
+dataset:
+- /path/to/grpo.jsonl  # placeholder: /data/{run}/grpo.jsonl, rewritten at launch
+test_size: 0.02
+dataset_num_proc: 16
+
+# --- Offline GRPO ---
+loss_type: dapo  # the token mean over every row of the optimizer step, each weighted 1/group_size
+kl_beta: 0.02  # a small KL keeps the SFT model's general ability
+initial_min_log_prob: -0.5  # schedules min_log_prob (default -3.0) over training
+advantage_method: quantile_norm  # rank-based, tolerant of the outlier -1.0 invented-authority reward
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true  # EP requires reentrant GC (the trainer force-promotes false)
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 1
+
+# --- Sequence (the SFT recipe's max_length is 4096; leave the 700-token completion cap inside it) ---
+max_prompt_length: 3396  # our prompts carry 4 passages (~1.2k tokens), well under the cap
+max_completion_length: 700
+
+# --- Output ---
+output_dir: /path/to/out  # placeholder: /data/{run}/out, rewritten at launch
+save_only_model: true
+save_strategy: steps
+save_steps: 50
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 50
+
+# --- Logging ---
+logging_steps: 1
+report_to: none
+generate_eval_examples: false
+
+# --- Data ---
+remove_unused_columns: false
+dataloader_drop_last: true

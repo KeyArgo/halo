@@ -1,0 +1,24 @@
+{
+  "count": 2,
+  "next": null,
+  "results": [
+    {
+      "caseName": "Smith v. Jones",
+      "citation": "123 P.3d 456",
+      "dateFiled": "2020-01-02",
+      "absolute_url": "/opinion/1/smith-v-jones/",
+      "docketNumber": "20CV1",
+      "court": "colo",
+      "snippet": "The <mark>tenant</mark> must vacate the premises within five days."
+    },
+    {
+      "caseName": "Doe v. Roe",
+      "citation": "",
+      "dateFiled": "2019-05-06",
+      "absolute_url": "/opinion/2/doe-v-roe/",
+      "docketNumber": "19CV2",
+      "court": "coloctapp",
+      "snippet": "Written notice is required before an eviction hearing."
+    }
+  ]
+}
