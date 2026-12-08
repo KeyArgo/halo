@@ -35,7 +35,7 @@ partner_tracks:
 title: "Grounded Colorado Legal Quote-and-Cite / Refusal SFT for Inkling-2-Mini"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Team lead: @KeyArgo. Single-stage LoRA SFT post-training of thinkingmachines/Inkling-2-Mini on case-disjoint Colorado court passages augmented with counterfactual same-case ablations and shuffled hard positives (4,219 rows), so every legal claim quotes verbatim with [n] citations and unsupported questions refuse cleanly. Raises pair-balanced groundedness on 306 held-out rows (36 unseen cases) from 57.8% (base) to 86.06% +/- 0.50% across 3 independent seeds (72.98% answer hit, 99.13% refusal hit, 0.0% invented authorities), beating prompt-only (61.4%) by +24.7 pp and a compute-matched control (83.3%) by +2.7 pp with 0 contamination."
+description: "Team lead: @KeyArgo. Single-stage LoRA SFT post-training of thinkingmachines/Inkling-2-Mini on case-disjoint Colorado court passages augmented with counterfactual same-case ablations and shuffled hard positives (4,219 rows), so every legal claim quotes verbatim with [n] citations and unsupported questions refuse cleanly. Raises pair-balanced groundedness on 306 held-out rows (36 unseen cases) from 57.8% (base) to 86.06% +/- 0.50% across 3 independent seeds (seed 42: 85.62%, +27.78 pp vs base [95% case-clustered CI +23.36 to +32.24]; +24.18 pp vs prompt-only [CI +17.78 to +30.05]), with 0.0% detected invented authorities and 0 contamination."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -157,7 +157,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Team lead: @KeyArgo. Draft manifest prior to Dec 10 counterfactual SFT promotion gate and 3-seed confirmation. Offline GRPO (checkpoint-279) tied SFT at 85.3% (95% CI -2.4 to +2.1 pp) and is reported as an honest negative result."
+notes: "Team lead: @KeyArgo. 36-case-clustered paired bootstrap 95% CIs (B=5000, entry/colorado_data/bootstrap_stats.py): cf-v1 seed 42 vs base +27.78 pp [+23.36, +32.24]; vs prompt-only +24.18 pp [+17.78, +30.05]; vs compute-matched control +2.29 pp [-1.33, +5.76]; vs baseline SFT ckpt-219 +0.33 pp [-4.23, +4.38]. Offline GRPO (ckpt-279) tied SFT at 85.3% (95% CI -2.4 to +2.1 pp) and is reported as an honest negative result."
 limitations: "Evidence-removed minimal-edit stress refusal is lower than same-case refusal (13/75 on raw minimal_edit_remove, though manual audit also found ~30-40% label noise where partial edits left answerable text); domain is Colorado appellate passages only and not legal advice; general-chat regression and 3-seed confirmation will be finalized before setting final_review: true."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

@@ -29,11 +29,17 @@ All runs use greedy decoding (`do_sample=False`, `max_new_tokens=600`), single-n
 | ↳ *OOD Answer / Refusal (30 / 30)* | 50.0% / 56.7% | — | 80.0% / 80.0% | — | 86.7% / 93.3% | **80.0% / 93.3%** *(86.7% on both Fed/5-State & Adversarial)* |
 | **General-Chat Intelligence (100 auto)** | 87.0% (87/100) | — | 90.0% *(27/30)* | 93.3% *(28/30)* | 90.0% *(27/30)* | **92.0% (92/100)** *(+5.0 pp vs base; math 35/35, constraints 26/30)* |
 
-### Key Scientific Takeaways
-- **Prompting alone is not enough (+23.9 pp SFT advantage):** Adding explicit step-by-step answerability instructions to the base model only lifts Colorado 306 from 57.8% to 61.4% and causes 21.6% false refusals on answerable items (22.9% answer hit). Single-stage LoRA SFT lifts answer hit by **+48.3 pp** over prompt-only while maintaining 99.3% refusal accuracy.
-- **Honest negative result on Offline GRPO:** Running offline GRPO (`checkpoint-279`) on top of `checkpoint-219` tied SFT at 85.3% (95% CI −2.4 to +2.1 pp). We report it transparently and do not promote it over simpler single-stage SFT.
-- **True zero-shot OOD transfer (+26.7 pp):** Trained strictly on Colorado court opinions, `checkpoint-219` jumped from 53.3% to **80.0%** on 30 unseen Federal (FRCP/FRE/FRAP) and 5-state (CA, TX, NY, WA, FL) statutory/rule items, achieving 100% same-jurisdiction refusal and 4× base accuracy on clean evidence-removed refusals (57.1% vs. 14.3%).
-- **Zero general-chat forgetting (+6.7 pp):** On 30 auto-scored factual, arithmetic, and constraint-following prompts (`entry/colorado_data/general_check.py`), `checkpoint-219` scored **27/30 (90.0%)** vs. base **25/30 (83.3%)** (factual 8/10, arithmetic 10/10, constraints 7/10 → 9/10).
+### Key Scientific Takeaways & Statistical Uncertainty (36-Case-Clustered 95% CIs, `B = 5,000`)
+- **Post-training beats prompting massively and reliably:** On pre-registered seed 42, `cf-v1` beats Base by **+27.78 pp** (`95% CI [+23.36, +32.24]`) and Prompt-Only by **+24.18 pp** (`95% CI [+17.78, +30.05]`), holding tightly across all 3 independent training seeds (**86.06% ± 0.50% SD**: seed 42 = 85.62%, seed 7 = 85.95%, seed 123 = 86.60%).
+- **Honest attribution on counterfactuals & GRPO:** Versus baseline SFT `checkpoint-219` (85.3%) and our 1-seed compute-matched control `ctrl-v1` (83.3%), seed 42's directional gains (`+0.33 pp [-4.23, +4.38]` and `+2.29 pp [-1.33, +5.76]`) overlap zero under 36-case clustering — so our primary claim is **single-stage LoRA SFT vs. base/prompting**, not a statistically decisive win over ordinary SFT. Offline GRPO (`checkpoint-279`, 85.3%, CI `[-2.4, +2.1]`) is reported transparently as a tie/negative result.
+- **Failure Taxonomy of the ~27% Answer Misses (153 answerable items, seeds 42 / 7 / 123):**
+  - Short verbatim quote only (`<6 words` checker floor): **19 / 20 / 19** (~47% of misses)
+  - Minor verbatim copy slip: **13 / 11 / 11** (~28% of misses)
+  - Short quote + copy slip: **3 / 5 / 3** (~9%)
+  - False refusal: **5 / 4 / 3** (2.0–3.3%)
+  - Wrong passage citation: **1 / 0 / 0** (0.0–0.7%)
+  - *Takeaway:* Nearly half of all answer misses are real verbatim quotes that fell 1–3 words short of the 6-word mechanical floor, not legal misunderstanding.
+- **Zero-shot OOD transfer & everyday chat retention:** On 60 unseen Federal/5-state + adversarial items (`ood_eval_60.jsonl`), `cf-v1` (seed 123) jumped from **53.33% → 86.67%** (+33.34 pp, 0.0% false refusals). On 100 auto-scored factual, arithmetic, and constraint prompts (`general_prompts_100.jsonl`), `cf-v1` (seed 123) scored **92/100** vs. base **87/100** (arithmetic 35/35, constraints 20/30 → 26/30; note this checks lightweight general capability, not coding or long-horizon reasoning).
 
 ---
 
