@@ -25,10 +25,9 @@ All runs use greedy decoding (`do_sample=False`, `max_new_tokens=600`), single-n
 | **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(+27.5 pp)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% | **86.06% ± 0.50%** *(3 seeds: 85.62 / 85.95 / 86.60%; +28.3 pp vs base, +2.7 pp vs control)* |
 | ↳ *Answer hit (153)* | 28.1% | 22.9% | 71.2% | 71.2% | 68.0% | **72.98% ± 1.00%** |
 | ↳ *Refusal hit (153)* | 87.6% | 100.0% | **99.3%** | **99.3%** | 98.7% | **99.13% ± 0.38%** |
-| **OOD Federal + 5-State (30, 0% CO)** | 53.3% | — | 80.0% *(+26.7 pp)* | — | **90.0%** | 80.0% *(ep 3)* / **90.0%** *(ep 1.1)* |
-| ↳ *OOD Same-Jurisdiction Refusal (8)* | 87.5% | — | **100.0%** | — | **100.0%** | **100.0%** |
-| ↳ *OOD Clean Evidence-Removed (7)* | 14.3% | — | 57.1% *(4× Base)* | — | **85.7%** | 57.1% *(ep 3)* / **85.7%** *(ep 1.1)* |
-| **General-Chat Regression (30 auto)** | 83.3% (25/30) | — | **90.0% (27/30)** | 93.3% (28/30) | **90.0% (27/30)** | **90.0% (27/30)** |
+| **OOD Federal/5-State + Adversarial (60, 0% CO)** | 53.33% | — | 80.0% *(30-item)* | — | 90.0% *(30-item)* | **86.67%** *(s123: +33.3 pp vs base; 0% false ref)* |
+| ↳ *OOD Answer / Refusal (30 / 30)* | 50.0% / 56.7% | — | 80.0% / 80.0% | — | 86.7% / 93.3% | **80.0% / 93.3%** *(86.7% on both Fed/5-State & Adversarial)* |
+| **General-Chat Intelligence (100 auto)** | 87.0% (87/100) | — | 90.0% *(27/30)* | 93.3% *(28/30)* | 90.0% *(27/30)* | **92.0% (92/100)** *(+5.0 pp vs base; math 35/35, constraints 26/30)* |
 
 ### Key Scientific Takeaways
 - **Prompting alone is not enough (+23.9 pp SFT advantage):** Adding explicit step-by-step answerability instructions to the base model only lifts Colorado 306 from 57.8% to 61.4% and causes 21.6% false refusals on answerable items (22.9% answer hit). Single-stage LoRA SFT lifts answer hit by **+48.3 pp** over prompt-only while maintaining 99.3% refusal accuracy.

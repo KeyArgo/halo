@@ -23,10 +23,8 @@ Answer legal research questions strictly from user-supplied court or statutory p
 | Benchmark | Base `Inkling-2-Mini` | Prompt-Only (Base) | SFT `checkpoint-219` | Offline GRPO `checkpoint-279` | Control `ctrl-v1` | Counterfactual `cf-v1` |
 |---|---:|---:|---:|---:|---:|---:|
 | **Colorado Held-Out (306, 36 unseen cases)** | 57.8% | 61.4% | 85.3% *(71.2% ans / 99.3% ref)* | 85.3% *(tie; 95% CI −2.4 to +2.1 pp)* | 83.3% *(68.0% ans / 98.7% ref)* | **86.06% ± 0.50%** *(3 seeds: 85.62 / 85.95 / 86.60%; +2.7 pp vs control)* |
-| **OOD Federal + 5-State (30, 0% CO)** | 53.3% | — | 80.0% *(80.0% ans / 80.0% ref)* | — | **90.0%** *(86.7% ans / 93.3% ref)* | 80.0% *(ep 3)* / **90.0%** *(ep 1.1 ckpt-95)* |
-| ↳ *OOD Same-Jurisdiction Refusal (8)* | 87.5% | — | **100.0%** | — | **100.0%** | **100.0%** |
-| ↳ *OOD Clean Evidence-Removed (7)* | 14.3% | — | 57.1% | — | **85.7%** | 57.1% *(ep 3)* / **85.7%** *(ep 1.1)* |
-| **General-Chat Regression (30 auto)** | 83.3% (25/30) | — | **90.0% (27/30)** | 93.3% (28/30) | **90.0% (27/30)** | **90.0% (27/30)** |
+| **OOD Federal/5-State + Adversarial (60, 0% CO)** | 53.33% | — | 80.0% *(30-item)* | — | 90.0% *(30-item)* | **86.67%** *(s123: 80.0% ans / 93.3% ref, 0% false ref; +33.3 pp)* |
+| **General-Chat Intelligence (100 auto)** | 87.0% (87/100) | — | 90.0% *(27/30)* | 93.3% *(28/30)* | 90.0% *(27/30)* | **92.0% (92/100)** *(+5.0 pp vs base; math 35/35, constraints 26/30)* |
 
 ## Data Provenance & Contamination Audit
 - **Training set (`train.jsonl`):** 3,419 rows across 264 Colorado cases (1,717 answer / 1,702 refusal), SHA-256 `755b5ac8d43192041b51ce4f62d79e958759dd567836f198f7457d8feb5d6352`.

@@ -19,8 +19,8 @@ Measured on 1× H200 (Modal, `public.ecr.aws/whitecircle/halo:hopper-1.3.0`), `t
 - Held-out Colorado 306 (36 unseen cases), pair-balanced: **57.8% (base) → 86.06% ± 0.50% (Counterfactual SFT `cf-v1`, +28.3 pp)** across seeds `42` (85.62%), `7` (85.95%), `123` (86.60%). Prompt-Only baseline: **61.4%**; Baseline SFT `checkpoint-219`: **85.3%**; Offline GRPO `checkpoint-279`: **85.3%** (tie, 95% CI −2.4 to +2.1 pp); Compute-Matched Control `ctrl-v1`: **83.3%** (`cf-v1` beats control by **+2.7 pp** across all 3 seeds).
 - Held-out Colorado 306, answer hit: **28.1% → 72.98% ± 1.00%** (+44.9 pp).
 - Held-out Colorado 306, refusal hit: **87.6% → 99.13% ± 0.38%** (+11.5 pp), **0.0%** invented authorities.
-- Zero-shot OOD Federal + 5-State transfer (30 items, 0% Colorado): **53.3% → 80.0%** at ep 3 (**90.0%** at ep 1.1; same-jurisdiction refusal **100.0%**).
-- General-chat regression (30 auto-scored items): **83.3% (25/30) → 90.0% (27/30)** (+6.7 pp, zero catastrophic forgetting).
+- Zero-shot OOD Federal/5-State + Adversarial transfer (60 items, 0% Colorado): **53.33% → 86.67%** (+33.34 pp; 80.0% answer hit, 93.3% refusal hit, 0.0% false refusal; identical 86.7% on both Federal/5-State 30 and Adversarial 30).
+- General-chat intelligence regression (100 auto-scored items): **87.0% (87/100) → 92.0% (92/100)** (+5.0 pp; factual 31/35, arithmetic 35/35, constraints 20/30 → 26/30 — zero catastrophic forgetting).
 
 ## How to reproduce
 

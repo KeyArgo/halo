@@ -80,8 +80,8 @@ result:
     - {label: "held-out 306 pair-balanced (3-seed mean)", baseline: 57.8, value: 86.06}
     - {label: "held-out 306 answer hit (3-seed mean)", baseline: 28.1, value: 72.98}
     - {label: "held-out 306 refusal hit (3-seed mean)", baseline: 87.6, value: 99.13}
-    - {label: "OOD Federal + 5-State (30 items)", baseline: 53.3, value: 80.0}
-    - {label: "general-chat regression (30 auto)", baseline: 83.3, value: 90.0}
+    - {label: "OOD Federal/5-State + Adversarial (60 items)", baseline: 53.33, value: 86.67}
+    - {label: "general-chat intelligence regression (100 auto)", baseline: 87.0, value: 92.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
