@@ -4,7 +4,7 @@
 
 - Track: `ft-inkling`
 - Model: `thinkingmachines/Inkling-2-Mini` (base revision `fcd43a42`)
-- Best-use tracks: `modal`
+- Best-use tracks: `modal`, `openrouter`
 - Team lead: `@KeyArgo`
 - Branch of the public fork that holds the final code: `ft-inkling-co`
 
