@@ -6,7 +6,7 @@
 - Model: `thinkingmachines/Inkling-2-Mini` (base revision `fcd43a42`)
 - Best-use tracks: `modal`
 - Team lead: `@KeyArgo`
-- Branch of the public fork that holds the final code: `main` *(to be confirmed at final push)*
+- Branch of the public fork that holds the final code: `ft-inkling-co`
 
 ## What changed and why
 
@@ -29,7 +29,7 @@ CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
   python scripts/training/sft.py entry/recipes/inkling2-mini-grounded-3ep.yaml --seed=42 --report_to=none
 ```
 
-1× H200 GPU; ~25–30 minutes for 3 epochs on 3,419 rows (or ~110 minutes on 4,219 counterfactual-mixed rows). Full Modal, DGX Spark, and Colab instructions are in `entry/REPRODUCE.md`.
+1× H200 GPU; ~73 minutes for 3 epochs on the 4,219-row counterfactual-mixed dataset (seed 42: `train_runtime` 4,232 s, 72.5-minute Modal job). Full Modal, DGX Spark, and Colab instructions are in `entry/REPRODUCE.md`.
 
 ## What it builds on
 
@@ -39,9 +39,9 @@ CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 
 ## Limits
 
-- Trained on Colorado appellate passages only (264 cases); while OOD transfer to 30 Federal/5-state statutory items jumped +26.7 pp, broad multi-jurisdiction coverage is not exhaustively verified.
+- Trained on Colorado appellate passages only (264 cases); zero-shot transfer to 60 unseen Federal/5-state and adversarial items rose from 53.33% to 86.67% (+33.34 pp), but broad multi-jurisdiction coverage is not exhaustively verified.
 - Verbatim quoting verifies faithfulness to the provided passages, not whether a passage remains current good law. Not legal advice.
-- On subtle single-clause removals, `checkpoint-219` still over-answers some unanswerable items (4/7 clean OOD evidence-removed refusals; raw 75-item Colorado stress slice also contains ~30–40% partial-edit label noise). Counterfactual minimal-pair SFT (`cf-v1`) vs. compute-matched control (`ctrl-v1`) is under evaluation.
+- On subtle single-clause removals, `checkpoint-219` still over-answers some unanswerable items (4/7 clean OOD evidence-removed refusals; raw 75-item Colorado stress slice also contains ~30–40% partial-edit label noise). Counterfactual minimal-pair SFT (`cf-v1`) vs. compute-matched control (`ctrl-v1`) is +2.29 pp on the 306 set with a 95% CI of [-1.33, +5.76], so its specific benefit is not established; on OOD-60, `ctrl-v1` scored 90.00%.
 
 ## Acknowledgment
 

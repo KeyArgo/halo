@@ -59,7 +59,7 @@ run:
   config: "entry/recipes/inkling2-mini-grounded-3ep.yaml"
   gpus: 1
   hardware: "H200"
-  minutes: 25
+  minutes: 73
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -158,7 +158,7 @@ writeup: "https://huggingface.co/spaces/Inovin/halo-ft-inkling-demo"
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "Team lead: @KeyArgo. 36-case-clustered paired bootstrap 95% CIs (B=5000, entry/colorado_data/bootstrap_stats.py): cf-v1 seed 42 vs base +27.78 pp [+23.36, +32.24]; vs prompt-only +24.18 pp [+17.78, +30.05]; vs compute-matched control +2.29 pp [-1.33, +5.76]; vs baseline SFT ckpt-219 +0.33 pp [-4.23, +4.38]. Offline GRPO (ckpt-279) tied SFT at 85.3% (95% CI -2.4 to +2.1 pp) and is reported as an honest negative result."
-limitations: "Evidence-removed minimal-edit stress refusal is lower than same-case refusal (13/75 on raw minimal_edit_remove, though manual audit also found ~30-40% label noise where partial edits left answerable text); domain is Colorado appellate passages only and not legal advice; general-chat regression and 3-seed confirmation will be finalized before setting final_review: true."
+limitations: "Evidence-removed minimal-edit stress refusal is lower than same-case refusal (13/75 on raw minimal_edit_remove, though manual audit also found ~30-40% label noise where partial edits left answerable text). Trained on Colorado appellate passages only; OOD transfer was measured on 60 Federal/5-state/adversarial items, not exhaustive multi-jurisdiction coverage. About 1 in 4 answerable held-out items still fail the strict checker (most often verbatim quotes under 6 words). Verifies faithfulness to supplied passages, not whether authority is current good law. Not legal advice. Training costs ~73 minutes on 1x H200 (seed 42 train_runtime 4232 s)."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
