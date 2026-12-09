@@ -18,7 +18,7 @@ lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v
 
 # --- Dataset ---
 dataset:
-- KeyArgo/colorado-quote-cite-sft@train  # placeholder: our dataset on HF (not yet published)
+- Inovin/colorado-quote-cite-sft@train
 conversation_field: messages
 assistant_message_template: "<|message_model|>"  # the release's chat template opens each assistant turn with it
 test_size: 0.01
