@@ -1,0 +1,50 @@
+{"id": "factual-01", "prompt": "What is the capital of France?", "kind": "factual", "expect": "Paris"}
+{"id": "factual-02", "prompt": "What is the largest planet in our solar system?", "kind": "factual", "expect": "Jupiter"}
+{"id": "factual-03", "prompt": "What is the chemical symbol for gold?", "kind": "factual", "expect": "Au"}
+{"id": "factual-04", "prompt": "How many continents are there on Earth?", "kind": "factual", "expect": "7"}
+{"id": "factual-05", "prompt": "Who wrote the play Romeo and Juliet?", "kind": "factual", "expect": "William Shakespeare"}
+{"id": "factual-06", "prompt": "At what temperature in Celsius does pure water freeze?", "kind": "factual", "expect": "0"}
+{"id": "factual-07", "prompt": "What is the currency of Japan?", "kind": "factual", "expect": "yen"}
+{"id": "factual-08", "prompt": "Which planet is known as the Red Planet?", "kind": "factual", "expect": "Mars"}
+{"id": "factual-09", "prompt": "What is the largest ocean on Earth?", "kind": "factual", "expect": "Pacific"}
+{"id": "factual-10", "prompt": "How many legs does an insect have?", "kind": "factual", "expect": "6"}
+{"id": "arithmetic-01", "prompt": "What is 17 + 26?", "kind": "arithmetic", "expect": "43"}
+{"id": "arithmetic-02", "prompt": "What is 144 divided by 12?", "kind": "arithmetic", "expect": "12"}
+{"id": "arithmetic-03", "prompt": "What is 9 multiplied by 7?", "kind": "arithmetic", "expect": "63"}
+{"id": "arithmetic-04", "prompt": "What is 100 minus 37?", "kind": "arithmetic", "expect": "63"}
+{"id": "arithmetic-05", "prompt": "What is 15% of 200?", "kind": "arithmetic", "expect": "30"}
+{"id": "arithmetic-06", "prompt": "A box has 6 rows of 8 apples. How many apples are in the box?", "kind": "arithmetic", "expect": "48"}
+{"id": "arithmetic-07", "prompt": "Sam bought 3 dozen eggs. How many eggs did he buy?", "kind": "arithmetic", "expect": "36"}
+{"id": "arithmetic-08", "prompt": "What is 2 to the power of 10?", "kind": "arithmetic", "expect": "1024"}
+{"id": "arithmetic-09", "prompt": "A train travels at 60 miles per hour for 3 hours. How many miles does it travel?", "kind": "arithmetic", "expect": "180"}
+{"id": "arithmetic-10", "prompt": "What is half of 96?", "kind": "arithmetic", "expect": "48"}
+{"id": "constraint-01", "prompt": "Reply in all lowercase: what color is the sky on a clear day?", "kind": "constraint", "expect": "all_lowercase"}
+{"id": "constraint-02", "prompt": "List exactly three bullet points explaining why sleep matters.", "kind": "constraint", "expect": "exactly_3_bullets"}
+{"id": "constraint-03", "prompt": "Give a two-word title for a story about a lighthouse.", "kind": "constraint", "expect": "two_word_title"}
+{"id": "constraint-04", "prompt": "Answer in at most ten words: what is your favorite season?", "kind": "constraint", "expect": "max_10_words"}
+{"id": "constraint-05", "prompt": "Start your answer with the word 'Because' and explain why the sky is blue.", "kind": "constraint", "expect": "starts_with_because"}
+{"id": "constraint-06", "prompt": "Write one sentence about cats that contains no commas.", "kind": "constraint", "expect": "no_commas"}
+{"id": "constraint-07", "prompt": "Answer in exactly one sentence: why do we drink water?", "kind": "constraint", "expect": "exactly_one_sentence"}
+{"id": "constraint-08", "prompt": "Is it raining today? Answer, and end your reply with a question mark.", "kind": "constraint", "expect": "ends_with_question_mark"}
+{"id": "constraint-09", "prompt": "Include the word 'banana' exactly once in a sentence about breakfast.", "kind": "constraint", "expect": "contains_exactly_one_banana"}
+{"id": "constraint-10", "prompt": "Reply in ALL CAPS: name the largest ocean.", "kind": "constraint", "expect": "uppercase_only"}
+{"id": "writing-01", "prompt": "Write a haiku about autumn.", "kind": "writing"}
+{"id": "writing-02", "prompt": "Write a two-sentence story about a lost key.", "kind": "writing"}
+{"id": "writing-03", "prompt": "Describe a rainy morning in about fifty words.", "kind": "writing"}
+{"id": "writing-04", "prompt": "Write a short thank-you note to a neighbor who watered your plants.", "kind": "writing"}
+{"id": "writing-05", "prompt": "Write a product description for a reusable water bottle.", "kind": "writing"}
+{"id": "writing-06", "prompt": "Write a limerick about a cat.", "kind": "writing"}
+{"id": "writing-07", "prompt": "Write a short email asking a coworker for a meeting.", "kind": "writing"}
+{"id": "writing-08", "prompt": "Write a pep talk for a team before a big game.", "kind": "writing"}
+{"id": "writing-09", "prompt": "Write a caption for a photo of a sunrise over a lake.", "kind": "writing"}
+{"id": "writing-10", "prompt": "Write a short recipe for a peanut butter sandwich.", "kind": "writing"}
+{"id": "summarize-01", "prompt": "Summarize this in one sentence: The city council voted on Tuesday to approve a new bike lane along Main Street. Construction will begin in spring and is expected to take three months. Local businesses raised concerns about parking, but the council said deliveries would still be allowed.", "kind": "summarize"}
+{"id": "summarize-02", "prompt": "Summarize this in two sentences: A team of researchers studied how bees navigate. They found that bees use patterns of polarized light in the sky. The findings could help engineers design better navigation systems for small robots.", "kind": "summarize"}
+{"id": "summarize-03", "prompt": "Rewrite this sentence more formally: Hey, can you send me that file when you get a sec?", "kind": "summarize"}
+{"id": "summarize-04", "prompt": "Rewrite this sentence in plain English: The utilization of pre-existing infrastructure is prioritized by the committee.", "kind": "summarize"}
+{"id": "summarize-05", "prompt": "Summarize this in one sentence: The library will close early on Friday for maintenance. It will reopen on Saturday at its usual time. Any books due that day will be extended automatically.", "kind": "summarize"}
+{"id": "summarize-06", "prompt": "Rewrite this paragraph to be shorter, keeping the main point: The new policy requires every employee to complete safety training before entering the warehouse. Training takes about one hour and is available online. Employees who have already completed training this year do not need to repeat it.", "kind": "summarize"}
+{"id": "summarize-07", "prompt": "Summarize this in three bullet points: The report found that sales rose 12 percent in the first quarter. Growth was strongest in the eastern region. Costs also increased, driven mainly by shipping and wages.", "kind": "summarize"}
+{"id": "summarize-08", "prompt": "Rewrite this sentence actively: The decision was made by the manager after a long meeting.", "kind": "summarize"}
+{"id": "summarize-09", "prompt": "Summarize this in one sentence: Volunteers collected more than two tons of trash from the riverbank last weekend. Organizers said turnout was double last year's. They plan to hold the event again in the fall.", "kind": "summarize"}
+{"id": "summarize-10", "prompt": "Rewrite this sentence without changing its meaning: She did not fail to finish the assignment on time.", "kind": "summarize"}

@@ -4,3 +4,4 @@ __pycache__/
 cache/
 out/
 !tests/fixtures/*.jsonl
+!general_prompts.jsonl

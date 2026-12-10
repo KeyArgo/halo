@@ -4,6 +4,32 @@ This playbook records **every single command** needed to reproduce our entire Ha
 
 ---
 
+## −1. Quick Start: Score the Published Adapter (no training needed)
+Everything used for the reported numbers is public. A clean copy of this repo plus these downloads reproduced the seed-42 Colorado score exactly (85.62%, all 306 outputs identical), and a fresh retrain from the public training file gave the same 306 outputs.
+
+```bash
+git clone -b ft-inkling-co https://github.com/KeyArgo/halo.git && cd halo
+pip install -e . && pip install -r entry/state_sources/requirements.txt pytest huggingface_hub modal
+
+# Public training set, eval sets, and the submitted LoRA adapter
+hf download Inovin/colorado-quote-cite-sft train.jsonl --repo-type dataset --local-dir ./data
+hf download Inovin/colorado-quote-cite-eval rows_test.jsonl ood_eval_60.jsonl general_prompts_100.jsonl ny_court_opinions_160.jsonl \
+  --repo-type dataset --local-dir ./data
+hf download Inovin/inkling2-mini-co-grounded-sft --local-dir ./adapter
+
+# Put the adapter on the Modal volume, then generate and score (Colorado 306)
+modal volume put halo-data ./adapter cf-v1-public
+HALO_RUN_NAME=co306-public modal run entry/modal/eval_modal.py --run-name co306-public --rows ./data/rows_test.jsonl \
+  --adapter cf-v1-public --out-dir ./eval_out/co306
+python3 entry/colorado_data/check.py --style grounded --rows ./data/rows_test.jsonl --outputs ./eval_out/co306/cf-v1-public.jsonl
+```
+
+`eval_modal.py` merges the adapter into the base with `scripts/after_training/merge_peft_adapters.py` before generating. Load it that way everywhere: plain PEFT loading does not apply this adapter to `Inkling-2-Mini` correctly, and a hand-remapped PEFT load scored the NY statutes set at 56.7% instead of 75.0%.
+
+The public `train.jsonl` is the final 4,219-row mix (`train_cf_v1.jsonl` below). To retrain, pass it as `--rows` in Option 1. Step 0.1 shows how that mix was built from our raw 3,419-row file, which is not published; the other step 0 commands run as written.
+
+---
+
 ## 0. One-Time Data, Eval & Audit Build (CPU, ~10 seconds)
 Run from the repo root (`halo-private/` or `halo/`):
 ```bash
@@ -86,17 +112,17 @@ python scripts/after_training/merge_peft_adapters.py \
 ---
 
 ## Option 3 — HuggingFace Jobs (Uses Your 150 HF Compute Credits)
-1. Upload `./data/train_cf_v1.jsonl` to a HuggingFace dataset repo (e.g., `KeyArgo/colorado-quote-cite-cf-sft`).
+1. Upload `./data/train_cf_v1.jsonl` to a HuggingFace dataset repo (e.g., `<your-hf-user>/colorado-quote-cite-cf-sft`; ours is published as `Inovin/colorado-quote-cite-sft`).
 2. Authenticate locally (`huggingface-cli login` or `export HF_TOKEN=...`).
-3. Submit a single-H200/A100 HF Job using the Halo image (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) running the exact same single-stage `scripts/training/sft.py` command above, pushing the saved adapter to `KeyArgo/inkling2-mini-co-grounded-sft`.
+3. Submit a single-H200/A100 HF Job using the Halo image (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) running the exact same single-stage `scripts/training/sft.py` command above, pushing the saved adapter to your own model repo (ours: `Inovin/inkling2-mini-co-grounded-sft`).
 
 ---
 
 ## Option 4 — Google Colab Pro+ (A100 80 GB) or Any Cloud GPU (NVIDIA Brev / RunPod / Lambda)
 *(Free Colab T4 16 GB is too small for `Inkling-2-Mini` bf16; use A100 80 GB or H100/H200.)*
 ```bash
-git clone https://github.com/KeyArgo/halo.git && cd halo
-pip install -e .
+git clone -b ft-inkling-co https://github.com/KeyArgo/halo.git && cd halo
+pip install -e . && pip install -r entry/state_sources/requirements.txt pytest huggingface_hub modal
 # Run Step 0 (data/audits) -> Step 2 (sft.py + merge_peft_adapters.py) -> Step 5 (scoring below)
 # On Colab, set output_dir to /content/drive/MyDrive/halo-out/cf-v1 so checkpoints persist.
 ```
