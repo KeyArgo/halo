@@ -116,6 +116,40 @@ python3 entry/colorado_data/general_check.py score \
   --outputs ./eval_out/gen100/cf-v1_out_checkpoint-264.jsonl
 ```
 
+Colorado 306 failure taxonomy (`cf-v1`, 3 seeds, ~41 misses / 153 answer rows): ~47% are real verbatim quotes shorter than the 6-word floor, ~28% minor copy slips, 2–3% false refusals, and 0–0.7% wrong passage citations.
+
+---
+
+## 5b. New York Zero-Shot Evals (eval only, `cf-v1` seed 42)
+
+The submitted checkpoint and training set are unchanged: Colorado appellate passages only. `HALO_JURISDICTION` defaults to `Colorado`, so Colorado prompts are byte-identical to the run that scored the 306-item set.
+
+**NY Court of Appeals opinions (160 items, 80 answer / 80 refusal).** Same item recipe as Colorado (`items.py --style grounded`, teacher DeepSeek-V4.1-Flash), applied to 45 New York Court of Appeals opinions (2015–2017) from the Caselaw Access Project static bucket. The teacher is sampled, so a rebuild gives a similar but not identical set; the frozen scored file is `ny_court_opinions_160.jsonl` (sha256 `b588d5a57223c94c1bd2c3ddc5742108ab974b6b84a667efd58e18e5dbd6c51a`).
+
+```bash
+python -m entry.state_sources.cap_passages --state "New York" --reporters ny3d,ad3d \
+  --seeds entry/colorado_data/keyword_seeds.txt --per-seed 2 --max-cases 45 --min-year 2005 --out ./out/NY
+GEN_BASE_URL=... GEN_MODEL=DeepSeek-V4.1-Flash GEN_API_KEY=... HALO_JURISDICTION="New York" \
+python -m entry.colorado_data.items --passages ./out/NY/passages.jsonl --split ./out/NY/split.json \
+  --n 90 --refusal-ratio 1.0 --style grounded --out ./out/NY/
+```
+
+**NY statutes, hand-built (60 items, RPAPL/RPL/GOL/CPLR).** Deterministic and offline; every passage is a verbatim span of `entry/colorado_data/ny_ood/raw/` (sha256 `35d77f00373a4a87d9d3c10be00e55375fdeeeaf3fcae8b840c6cef9253a702d`).
+
+```bash
+python -m entry.colorado_data.ny_ood.build_ood_ny --out ./data/ood_ny60.jsonl
+```
+
+Run and score both sets exactly as above (same harness, `max_length=4096`, `max_new_tokens=600`, greedy), with base and `cf-v1/out/checkpoint-264`:
+
+```bash
+HALO_RUN_NAME=ny160 modal run entry/modal/eval_modal.py --run-name ny160 --rows ./data/ny_court_opinions_160.jsonl --adapter cf-v1/out/checkpoint-264 --out-dir ./eval_out/ny160
+HALO_RUN_NAME=ny60  modal run entry/modal/eval_modal.py --run-name ny60  --rows ./data/ood_ny60.jsonl              --adapter cf-v1/out/checkpoint-264 --out-dir ./eval_out/ny60
+python3 entry/colorado_data/check.py --style grounded --rows ./data/ny_court_opinions_160.jsonl --outputs ./eval_out/ny160/cf-v1_out_checkpoint-264.jsonl
+```
+
+Expected pass counts (base → `cf-v1`): opinions 89/160 → 126/160; statutes 32/60 → 45/60.
+
 ---
 
 ## 6. Porting to ANY Other Open Model (Qwen, Mistral, Llama, Gemma, DeepSeek)

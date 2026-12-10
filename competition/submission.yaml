@@ -82,6 +82,8 @@ result:
     - {label: "held-out 306 answer hit (3-seed mean)", baseline: 28.1, value: 72.98}
     - {label: "held-out 306 refusal hit (3-seed mean)", baseline: 87.6, value: 99.13}
     - {label: "OOD Federal/5-State + Adversarial (60 items)", baseline: 53.33, value: 86.67}
+    - {label: "zero-shot NY Court of Appeals opinions, same recipe as Colorado, 160 items, cf-v1 seed 42", baseline: 55.625, value: 78.75}
+    - {label: "zero-shot NY statutes, hand-built (RPAPL/RPL/GOL/CPLR), 60 items, cf-v1 seed 42", baseline: 53.33, value: 75.0}
     - {label: "general-chat intelligence regression (100 auto)", baseline: 87.0, value: 92.0}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -159,7 +161,7 @@ writeup: "https://huggingface.co/spaces/Inovin/halo-ft-inkling-demo"
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "Team lead: @KeyArgo. 36-case-clustered paired bootstrap 95% CIs (B=5000, entry/colorado_data/bootstrap_stats.py): cf-v1 seed 42 vs base +27.78 pp [+23.36, +32.24]; vs prompt-only +24.18 pp [+17.78, +30.05]; vs compute-matched control +2.29 pp [-1.33, +5.76]; vs baseline SFT ckpt-219 +0.33 pp [-4.23, +4.38]. Offline GRPO (ckpt-279) tied SFT at 85.3% (95% CI -2.4 to +2.1 pp) and is reported as an honest negative result."
-limitations: "Evidence-removed minimal-edit stress refusal is lower than same-case refusal (13/75 on raw minimal_edit_remove, though manual audit also found ~30-40% label noise where partial edits left answerable text). Trained on Colorado appellate passages only; OOD transfer was measured on 60 Federal/5-state/adversarial items, not exhaustive multi-jurisdiction coverage. About 1 in 4 answerable held-out items still fail the strict checker (most often verbatim quotes under 6 words). Verifies faithfulness to supplied passages, not whether authority is current good law. Not legal advice. Training costs ~73 minutes on 1x H200 (seed 42 train_runtime 4232 s)."
+limitations: "Evidence-removed minimal-edit stress refusal is lower than same-case refusal (13/75 on raw minimal_edit_remove, though manual audit also found ~30-40% label noise where partial edits left answerable text). Trained on Colorado appellate passages only; OOD transfer was measured on 60 Federal/5-state/adversarial items, not exhaustive multi-jurisdiction coverage. About 1 in 4 answerable held-out items still fail the strict checker (most often verbatim quotes under 6 words). Verifies faithfulness to supplied passages, not whether authority is current good law. Not legal advice. Training costs ~73 minutes on 1x H200 (seed 42 train_runtime 4232 s). NY zero-shot is cf-v1 seed 42 only (no NY training data). Court of Appeals opinions, same recipe as Colorado, 160 items (80 answer / 80 refusal): 55.625 -> 78.75; invented authorities 11.25 -> 0; refusal hit 93.75 -> 100; answer hit 17.5 -> 57.5. Hand-built statutes (RPAPL/RPL/GOL/CPLR), 60 items: 53.33 -> 75.0; invented authorities 0; evidence-removed refusals 3 of 14 (decisive fact rewritten into vague wording)."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

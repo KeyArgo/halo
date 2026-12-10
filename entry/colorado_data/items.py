@@ -31,6 +31,7 @@ DEFAULT_REFUSAL = "The provided passages do not answer this question."
 SYSTEM_PROMPT = os.environ.get("HALO_SYSTEM", DEFAULT_SYSTEM)
 SYSTEM = SYSTEM_PROMPT
 REFUSAL = os.environ.get("HALO_REFUSAL", DEFAULT_REFUSAL)
+JURISDICTION = os.environ.get("HALO_JURISDICTION", "Colorado")
 GROUNDED_SYSTEM_PROMPT = (
     "Answer helpfully from the passages. Explain in plain English and suggest "
     "practical next steps. Whenever you state what a court or the law says, "
@@ -252,7 +253,7 @@ def _teacher_messages(
             f"{str(gold.get('text') or '').strip()}\n\n"
             'Return strict JSON with exactly three string fields: '
             '{"question": "...", "answer": "...", "where_to_look": "..."}.\n'
-            "The question must be a plain-English question a Colorado resident "
+            f"The question must be a plain-English question a {JURISDICTION} resident "
             "or lawyer might ask that this passage answers. The answer must be "
             "2-5 sentences, helpful and plain. At least one sentence must "
             f"contain a verbatim quote of at least {MIN_QUOTE_WORDS} "
@@ -261,7 +262,7 @@ def _teacher_messages(
             "says must quote the passage and cite it. You may add one "
             "practical next step. Never name a case, statute or rule that is "
             "not in the passage. where_to_look must be one sentence telling "
-            "someone what kind of Colorado source to look for on this "
+            f"someone what kind of {JURISDICTION} source to look for on this "
             "question, naming no case, statute number or court opinion. "
             "Good answer: "
             f'The passage states "the landlord must return the deposit within '
@@ -280,7 +281,7 @@ def _teacher_messages(
         f"{str(gold.get('text') or '').strip()}\n\n"
         'Return strict JSON with exactly two string fields: '
         '{"question": "...", "answer": "..."}.\n'
-        "The question must be a plain-English question a Colorado resident or "
+        f"The question must be a plain-English question a {JURISDICTION} resident or "
         "lawyer might ask that this passage answers. The answer must be 1-3 "
         "sentences. Every sentence must contain a verbatim quote from the "
         f"passage in double quotes, followed by [{number}]. Use no other "
@@ -437,7 +438,7 @@ def dry_run_generate(
         return {
             "question": "What does this passage say about the situation?",
             "answer": answer,
-            "where_to_look": "Look for Colorado cases on this topic.",
+            "where_to_look": f"Look for {JURISDICTION} cases on this topic.",
         }
     answer = f'The passage states "{quote}" [{item["gold_index"]}].'
     return {
