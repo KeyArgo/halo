@@ -41,6 +41,12 @@ Clean-copy check (2026-12-10): from a fresh clone and only the public Hugging Fa
 - White Circle Halo framework (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`)
 - Public-domain U.S. court opinions and federal/state statutory rules
 
+## Platforms used
+
+- **Modal:** single-node H200 GPUs (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`) for 3-seed LoRA SFT (seed 42: 72.5-minute job; seeds 7 and 123 about 1h51m each), the compute-matched control, the offline GRPO ablation, adapter merging, all greedy evaluations, and the clean-copy retrain and rescore.
+- **OpenRouter:** zero-shot frontier comparison on the 60 OOD items: 600 calls across 10 runs (~$8.15 of the $15 Halo OpenRouter credit, 0 API errors) — 6 base-prompt runs across 5 frontier models plus a 4-flagship rules-stated ablation (GPT-6.2 Astra 98.3%, Grok 4.7 96.7%, Fable 5.2 88.3%, Gemini 4 Argon 78.3%) scored with the same deterministic checker, isolating what post-training bakes into weights vs. explicit prompt rules.
+- **Local compute:** contamination audit, training-row audit, bootstrap CIs, and unit tests.
+
 ## Limits
 
 - Trained on Colorado appellate passages only (264 cases). Measured zero-shot sets are the Federal/5-state and adversarial 60 and the New York sets above; coverage beyond those sets is not verified.
